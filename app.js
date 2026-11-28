@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import pkg from './package.json' with { type: 'json' };
 import globalMiddleware from './src/middleware/global.js';
 import routes from './src/routes/router.js';
+import sessionMiddleware from './src/middleware/session.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = Path.dirname(__filename);
@@ -24,6 +25,10 @@ app.set('views', Path.join(__dirname, 'src/views'));
 // Parse JSON and URL-encoded request bodies.
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// Trust the hosting provider's proxy so secure cookies work over HTTPS.
+app.set('trust proxy', 1);
+app.use(sessionMiddleware);
 
 app.use(globalMiddleware);
 app.use('/', routes);

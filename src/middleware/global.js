@@ -8,6 +8,9 @@ const setLocalVariables = (req, res, next) => {
     // Make any query parameters available to all templates
     res.locals.query = req.query;
 
+    // Make the logged-in user (or null) available to all templates
+    res.locals.currentUser = req.session?.user || null;
+
     next();
 };
 
